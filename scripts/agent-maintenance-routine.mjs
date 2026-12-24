@@ -56,7 +56,7 @@ if (process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_REPOSITORY) {
         "list",
         "-R",
         process.env.GITHUB_REPOSITORY,
-        "--workflow=ci.yml",
+        "--workflow=evals.yml",
         "--json=createdAt,conclusion,displayTitle",
         "--limit=40",
       ],
@@ -66,7 +66,7 @@ if (process.env.GITHUB_ACTIONS === "true" && process.env.GITHUB_REPOSITORY) {
     const failures = runs.filter((r) => r.conclusion === "failure");
     const successes = runs.filter((r) => r.conclusion === "success");
     console.log(
-      `CI sample (last ${runs.length} ci.yml runs): ${successes.length} success, ${failures.length} failure.`,
+      `CI sample (last ${runs.length} evals.yml runs): ${successes.length} success, ${failures.length} failure.`,
     );
     if (failures.length > 0) {
       console.log(
