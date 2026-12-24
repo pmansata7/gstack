@@ -14,7 +14,10 @@ bin/gstack-global-discover
 .kiro/
 .opencode/
 .slate/
-.cursor/
+.cursor/*
+!.cursor/CLOUD.md
+!.cursor/skills/
+!.cursor/skills/**
 .openclaw/
 .hermes/
 .gbrain/
