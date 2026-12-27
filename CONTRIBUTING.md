@@ -208,6 +208,8 @@ Each dimension is scored 1-5. Threshold: every dimension must score **≥ 4**. T
 
 A GitHub Action (`.github/workflows/skill-docs.yml`) runs `bun run gen:skill-docs --dry-run` on every push and PR. If the generated SKILL.md files differ from what's committed, CI fails. This catches stale docs before they merge.
 
+**PR risk review** (`.github/workflows/pr-risk-review.yml`) posts an automated risk review on pull requests that touch non-markdown code (see workflow `paths-ignore`). It calls [pmansata7/code-review-bot](https://github.com/pmansata7/code-review-bot) and needs a repository secret **`CURSOR_API_KEY`** — a User API key from the [Cursor dashboard](https://cursor.com/settings). Add it under GitHub → Settings → Secrets and variables → Actions (do not commit the key).
+
 Tests run against the browse binary directly — they don't require dev mode.
 
 ## Editing SKILL.md files
